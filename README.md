@@ -1,0 +1,1 @@
+# logistock-odoo18

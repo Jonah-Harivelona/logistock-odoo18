@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+        <record id="rule_stock_picking_magasinier" model="ir.rule">
+            <field name="name">Magasinier : Voir uniquement les pickings de son entrepôt</field>
+            <field name="model_id" ref="stock.model_stock_picking"/>
+            <field name="domain_force">[('picking_type_id.warehouse_id.x_responsable_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('logistock_security.group_logistock_magasinier'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <record id="rule_stock_warehouse_responsable" model="ir.rule">
+            <field name="name">Responsable : Voir uniquement son entrepôt</field>
+            <field name="model_id" ref="stock.model_stock_warehouse"/>
+            <field name="domain_force">[('x_responsable_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('logistock_security.group_logistock_responsable'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+</odoo>

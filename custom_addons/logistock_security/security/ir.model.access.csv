@@ -1,0 +1,16 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink,
+
+access_stock_warehouse_magasinier,stock.warehouse.magasinier,stock.model_stock_warehouse,group_logistock_magasinier,1,0,0,0
+access_stock_picking_magasinier,stock.picking.magasinier,stock.model_stock_picking,group_logistock_magasinier,1,0,1,0
+access_stock_move_magasinier,stock.move.magasinier,stock.model_stock_move,group_logistock_magasinier,1,0,1,0
+access_stock_location_magasinier,stock.location.magasinier,stock.model_stock_location,group_logistock_magasinier,1,0,0,0
+
+access_stock_warehouse_responsable,stock.warehouse.responsable,stock.model_stock_warehouse,group_logistock_responsable,1,1,0,0
+access_stock_picking_responsable,stock.picking.responsable,stock.model_stock_picking,group_logistock_responsable,1,1,1,1
+access_stock_move_responsable,stock.move.responsable,stock.model_stock_move,group_logistock_responsable,1,1,1,1
+access_stock_location_responsable,stock.location.responsable,stock.model_stock_location,group_logistock_responsable,1,1,0,0
+
+access_stock_warehouse_directeur,stock.warehouse.directeur,stock.model_stock_warehouse,group_logistock_directeur,1,1,1,1
+access_stock_picking_directeur,stock.picking.directeur,stock.model_stock_picking,group_logistock_directeur,1,1,1,1
+access_stock_move_directeur,stock.move.directeur,stock.model_stock_move,group_logistock_directeur,1,1,1,1
+access_stock_location_directeur,stock.location.directeur,stock.model_stock_location,group_logistock_directeur,1,1,1,1
