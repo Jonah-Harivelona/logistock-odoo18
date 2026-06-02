@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_warehouse_form_inherit_logistock" model="ir.ui.view">
+        <field name='name'>stock.warehouse.form.inherit.logistock</field>
+        <field name='model'>stock.warehouse</field>
+        <field name="inherit_id" ref="stock.view_warehouse"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook[page[@name='technical_info']]" position="after">
+                    <group string="LogiStock" name="logistock_tab">
+                        <group>
+                            <field name="x_responsable_id"/>
+                            <field name="x_actif"/>
+                        </group>
+                        <group>
+                            <field name="x_capacite_max"/>
+                            <field name="x_taux_occupation" readonly="1"/>
+                        </group>
+                    </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
