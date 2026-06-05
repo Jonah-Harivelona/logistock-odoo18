@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_logistock_operation_log" model="ir.actions.act_window">
+            <field name="name">Journal des opérations</field>
+            <field name="res_model">logistock.operation.log</field>
+            <field name="view_mode">list</field>
+    </record>
+
+    <menuitem
+        id="menu_logistock_operation_log"
+        name="Journal des opérations"
+        parent="stock.menu_stock_root"
+        action="action_logistock_operation_log"/>
+
+    <record id="view_operation_log_list" model="ir.ui.view">
+        <field name="name">view.operation.log.list</field>
+        <field name="model">logistock.operation.log</field>
+        <field name="type">list</field>
+        <field name="arch" type="xml">
+            <list string="Logistock">
+                <field name="date_operation"/>
+                <field name="picking_id"/>
+                <field name="user_id"/>
+                <field name="action"/>
+                <field name="note"/>
+            </list>
+        </field>
+    </record>
+    
+   
+
+</odoo>

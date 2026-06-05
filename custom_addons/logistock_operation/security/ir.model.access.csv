@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+access_logistock_operation_log_magasinier,logistock.operation.log.magasinier,model_logistock_operation_log,logistock_security.group_logistock_magasinier,1,0,1,0
+
+access_logistock_operation_log_responsable,logistock.operation.log.responsable,model_logistock_operation_log,logistock_security.group_logistock_responsable,1,1,1,0
+
+access_logistock_operation_log_directeur,logistock.operation.log.directeur,model_logistock_operation_log,logistock_security.group_logistock_directeur,1,1,1,1

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="inherit_view_id_stock_picking" model="ir.ui.view">
+        <field name="name">stock.picking.view.form.inherit</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                    <page string="LogiStock">
+                        <group>
+                            <field name="x_motif_transfert"/>
+                            <field name="x_priorite_custom"/>
+                            <field name="x_valideur_id"/>
+                        </group>
+                    </page>
+            </xpath>
+
+            <xpath expr="//header" position="inside">
+                    <button name="action_confirmer_logistock"
+                            type="object"
+                            invisible="state != 'draft'"
+                            string="Confirmer LogiStock"
+                            class="btn-primary"
+                            groups="logistock_security.group_logistock_magasinier,logistock_security.group_logistock_responsable"
+                    />
+                    <button name="action_valider_logistock"
+                            type="object"
+                            string="Valider LogiStock"
+                            class="btn-primary"
+                            groups="logistock_security.group_logistock_responsable,logistock_security.group_logistock_directeur"
+                    />
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
