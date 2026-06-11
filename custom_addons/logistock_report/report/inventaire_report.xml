@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_inventaire" model="ir.actions.report">
+        <field name="name">Statut d'Inventaire LogiStock</field>
+        <field name="model">stock.quant</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">logistock_report.report_inventaire_template</field>
+        <field name="report_file">logistock_report.report_inventaire_template</field>
+        <field name="binding_model_id" ref="stock.model_stock_quant"/>
+        <field name="binding_type">report</field>
+    </record>
+    
+    <template id="report_inventaire_template">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page" style="font-family: 'Arial', sans-serif;">
+                    <div class="row mb-4" style="border-bottom: 2px solid #333; padding-bottom: 10px;">
+                        <div class="col-6">
+                            <!-- <img t-if="res_company.logo" t-att-src="image_data_uri(res_company.logo)" style="max-height: 45px;" alt="Logo"/> -->
+                            <h3 class="mt-2" style="color: #28a745;">LogiStock Madagascar</h3>
+                        </div>
+                        <div class="col-6 text-end">
+                            <h4><strong>Rapport d'Inventaire Réel</strong></h4>
+                            <!-- <p>Date de situation : <span t-out="data['form']['date_impression']"/></p> -->
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-12 card p-3 bg-light">
+                            <h5><strong>Informations Entrepôt</strong></h5>
+                            <div class="row">
+                                <div class="col-6">
+                                    <!-- <div><strong>Nom :</strong> <span t-out="data['form']['warehouse_name']"/></div> -->
+                                    <!-- <div><strong>Responsable :</strong> <span t-out="data['form']['warehouse_manager']"/></div> -->
+                                </div>
+                                <div class="col-6">
+                                    <div><strong>Capacité max :</strong> Évaluée selon emplacements</div>
+                                    <div><strong>Taux d'occupation :</strong> Dynamique</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <table class="table table-sm table-bordered mt-4">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Produit</th>
+                                <th>Code Article (Référence)</th>
+                                <th>Emplacement Exact</th>
+                                <th class="text-end">Quantité Disponible</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="docs" t-as="quant">
+                                <tr>
+                                    <td><span t-field="quant.product_id.name"/></td>
+                                    <td><span t-field="quant.product_id.default_code"/></td>
+                                    <td><span t-field="quant.location_id.display_name"/></td>
+                                    <td class="text-end"><strong><span t-field="quant.quantity"/></strong> <span t-field="quant.product_uom_id.name"/></td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+
+                    <div class="footer text-muted text-center mt-5" style="border-top: 1px solid #ccc; padding-top: 5px; font-size: 10px;">
+                        Date d'impression : <span t-out="context_timestamp(datetime.datetime.now()).strftime('%d-%m-%Y %H:%M:%S')"/> | 
+                        Utilisateur connecté : <span t-out="user.name"/>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

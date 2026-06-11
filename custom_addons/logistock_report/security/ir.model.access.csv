@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+access_logistock_stock_report_magasinier,logistock.stock.report.magasinier,model_logistock_stock_report,logistock_security.group_logistock_magasinier,1,0,0,0
+access_logistock_stock_report_responsable,logistock.stock.report.responsable,model_logistock_stock_report,logistock_security.group_logistock_responsable,1,0,0,0
+access_logistock_stock_report_directeur,logistock.stock.report.directeur,model_logistock_stock_report,logistock_security.group_logistock_directeur,1,0,0,0
+
+access_logistock_rapport_magasinier,logistock.rapport.magasinier,model_logistock_rapport,logistock_security.group_logistock_magasinier,1,1,1,1
+access_logistock_rapport_responsable,logistock.rapport.responsable,model_logistock_rapport,logistock_security.group_logistock_responsable,1,1,1,1
+access_logistock_rapport_directeur,logistock.rapport.directeur,model_logistock_rapport,logistock_security.group_logistock_directeur,1,1,1,1

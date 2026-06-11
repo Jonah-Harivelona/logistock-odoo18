@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <record id="action_report_mouvement" model="ir.actions.report">
+        <field name="name">Mouvements de Stock LogiStock</field>
+        <field name="model">logistock.stock.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">logistock_report.report_mouvement_template</field>
+        <field name="report_file">logistock_report.report_mouvement_template</field>
+        <field name="binding_model_id" ref="model_logistock_stock_report"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- <template id="report_mouvement_template">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page" style="font-family: 'Arial', sans-serif;">
+                    <div class="row mb-4" style="border-bottom: 2px solid #333; padding-bottom: 10px;">
+                        <div class="col-6">
+                            <h3 class="mt-2" style="color: #0056b3;">LogiStock Madagascar</h3>
+                        </div>
+                        <div class="col-6 text-end">
+                            <h4><strong>Rapport des Mouvements</strong></h4>
+                          
+                            <p>Période : <span t-out="data['form']['date_debut']"/> au <span t-out="data['form']['date_fin']"/></p>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-12 card p-3 bg-light">
+                            <h5><strong>Informations Entrepôt</strong></h5>
+                            <div><strong>Nom :</strong> <span t-out="data['form']['warehouse_name']"/></div>
+                            <div><strong>Responsable :</strong> <span t-out="data['form'].get('warehouse_manager', '')"/></div>
+                        </div>
+                    </div>
+
+                    <table class="table table-sm table-striped mt-4">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Produit</th>
+                                <th>Emplacement Dest.</th>
+                                <th class="text-end">Quantité</th>
+                                <th class="text-center">État</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-set="total_qty" t-value="0.0"/>
+                            <t t-foreach="docs" t-as="doc">
+                                <tr>
+                                    <td><span t-field="doc.date"/></td>
+                                    <td><span t-field="doc.product_id.display_name"/></td>
+                                    <td><span t-field="doc.location_id.display_name"/></td>
+                                    <td class="text-end"><span t-field="doc.qty_done"/></td>
+                                    <td class="text-center"><span t-out="dict(doc._fields['state'].selection).get(doc.state)"/></td>
+                                </tr>
+                                <t t-set="total_qty" t-value="total_qty + doc.qty_done"/>
+                            </t>
+                        </tbody>
+                    </table>
+
+                    <div class="row justify-content-end mt-4">
+                        <div class="col-4 text-end card p-2 bg-light">
+                            <strong>Quantité totale mouvementée :</strong> 
+                            <h4 class="text-primary"><t t-out="total_qty"/></h4>
+                        </div>
+                    </div>
+
+                    <div class="footer text-muted text-center mt-5" style="border-top: 1px solid #ccc; padding-top: 5px; font-size: 10px;">
+                        Imprimé le : <span t-out="context_timestamp(datetime.datetime.now()).strftime('%d-%m-%Y %H:%M:%S')"/> | 
+                        Utilisateur : <span t-out="user.name"/>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template> -->
+
+
+    <template id="report_mouvement_template">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <!-- En-tête -->
+                    <div class="row mb-4">
+                        <div class="col-6">
+                            <h3 style="color: #0056b3;">LogiStock Madagascar</h3>
+                        </div>
+                        <div class="col-6 text-end">
+                            <h4><strong>Rapport des Mouvements</strong></h4>
+                        </div>
+                    </div>
+
+                    <!-- Infos entrepôt depuis le premier doc -->
+                    <div class="row mb-4" t-if="docs">
+                        <div class="col-12 card p-3 bg-light">
+                            <h5><strong>Informations Entrepôt</strong></h5>
+                            <div>
+                                <strong>Nom :</strong>
+                                <span t-field="docs[0].warehouse_id.name"/>
+                            </div>
+                            <div>
+                                <strong>Responsable :</strong>
+                                <span t-field="docs[0].warehouse_id.x_responsable_id.name"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tableau des mouvements -->
+                    <table class="table table-sm table-striped mt-4">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Produit</th>
+                                <th>Emplacement</th>
+                                <th class="text-end">Quantité</th>
+                                <th class="text-center">État</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-set="total_qty" t-value="0.0"/>
+                            <t t-foreach="docs" t-as="doc">
+                                <tr>
+                                    <td><span t-field="doc.date"/></td>
+                                    <td><span t-field="doc.product_id.display_name"/></td>
+                                    <td><span t-field="doc.location_id.display_name"/></td>
+                                    <td class="text-end"><span t-field="doc.qty_done"/></td>
+                                    <td class="text-center">
+                                        <span t-out="dict(doc._fields['state'].selection).get(doc.state)"/>
+                                    </td>
+                                </tr>
+                                <t t-set="total_qty" t-value="total_qty + doc.qty_done"/>
+                            </t>
+                        </tbody>
+                    </table>
+
+                    <!-- Total -->
+                    <div class="row justify-content-end mt-4">
+                        <div class="col-4 text-end card p-2 bg-light">
+                            <strong>Quantité totale mouvementée :</strong>
+                            <h4 class="text-primary">
+                                <t t-out="total_qty"/>
+                            </h4>
+                        </div>
+                    </div>
+
+                    <!-- Pied de page -->
+                    <div class="text-muted text-center mt-5">
+                        Imprimé par : <span t-out="user.name"/>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>
